@@ -31,9 +31,10 @@ jsDelivr can't be reached or the check fails.
 2. Merge, then note the merge commit's full ID.
 3. Work out the new fingerprint:
    `echo "sha384-$(openssl dgst -sha384 -binary log-my-day.js | openssl base64 -A)"`
-4. In the skill, update the commit and the `integrity` value in `assets/widget.html`, and
-   make the same change to `assets/draft.html` so the fallback matches. Then release the
-   skill as usual (version bump and pull request in `Outcapped/claude-plugins`).
+4. In the skill, update the commit and the `integrity` value in `assets/widget.html`.
+   `assets/draft.html` has the same code written out in full: make the same change there so
+   the fallback matches. Then release the skill as usual (version bump and pull request in
+   `Outcapped/claude-plugins`).
 5. Check it loads: `curl -sI https://cdn.jsdelivr.net/gh/Outcapped/claude-widgets@<commit>/log-my-day.js`
    returns 200, and the draft view shows in the Claude app.
 
